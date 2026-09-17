@@ -1,7 +1,7 @@
 /*
  * Goal ECMO Flow Calculator
  *
- * Copyright (c) 2026 Paveeporn S.
+ * Copyright (c) 2026 Perfusionist's SRH.
  *
  * Licensed under the MIT License.
  */

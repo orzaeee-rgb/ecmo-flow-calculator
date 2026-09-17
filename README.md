@@ -13,7 +13,7 @@ Goal ECMO Flow Calculator based on Body Surface Area (Mosteller Formula).
 
 MIT License
 
-Copyright (c) 2026 Paveeporn S.
+Copyright (c) 2026 Perfusionist's SRH.
 
 ## Disclaimer
 
