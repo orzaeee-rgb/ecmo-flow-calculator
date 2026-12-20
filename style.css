@@ -295,24 +295,7 @@ button:focus-visible{
 
 .result-table tbody tr:hover td:not(:first-child){ background:#eef5ff; }
 
-.result-note{
-    margin:10px 2px 0;
-    font-size:12px;
-    color:var(--muted);
-    text-align:center;
-}
-
 /* ===== Footer ===== */
-
-.disclaimer{
-    margin:20px 0 0;
-    padding:12px 14px;
-    font-size:12px;
-    line-height:1.5;
-    color:#7a5b00;
-    background:#fff7e0;
-    border-radius:10px;
-}
 
 .footer{
     margin:0;
@@ -493,6 +476,34 @@ button:focus-visible{
   .result-table tr {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+  }
+
+  /* Remove everything except the report from the flow so it stays on one page */
+  .app-header,
+  .app-body > *:not(#result),
+  .footer {
+    display: none !important;
+  }
+
+  .container,
+  .app-body {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  body {
+    min-height: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .table-scroll {
+    overflow: visible !important;
+    border: none !important;
+    border-radius: 0 !important;
   }
 
   @page {

@@ -32,9 +32,9 @@ function validateInputs(height, weight, ecmoMachine) {
     let message = "";
 
     if (badHeight || badWeight) {
-        message = "กรุณากรอก Height และ Weight ให้ถูกต้อง";
+        message = "Please enter a valid height and weight.";
     } else if (badMachine) {
-        message = "กรุณาเลือกเครื่อง ECMO";
+        message = "Please select an ECMO machine.";
     }
 
     errorEl.textContent = message;
@@ -119,7 +119,6 @@ result += `
     </tbody>
 </table>
 </div>
-<p class="result-note">Flow (L/min) = BSA × CI × Flow %</p>
 `;
 
     const resultEl = document.getElementById("result");
