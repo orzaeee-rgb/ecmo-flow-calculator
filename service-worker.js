@@ -1,4 +1,4 @@
-const CACHE_NAME = "goal-ecmo-flow-v2";
+const CACHE_NAME = "goal-ecmo-flow-v3";
 
 const urlsToCache = [
     "./",

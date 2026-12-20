@@ -32,37 +32,63 @@ Licensed under the MIT License.
 
 <div class="container">
 
-    <h1>🫀 Goal ECMO Flow Calculator</h1>
+    <header class="app-header">
+        <div class="logo">🫀</div>
+        <h1>Goal ECMO Flow Calculator</h1>
+        <p>Body Surface Area (BSA) × Cardiac Index (CI)</p>
+    </header>
 
-    <p>Body Surface Area (BSA) × Cardiac Index (CI)</p>
+    <main class="app-body">
 
-    <label>Height (cm)</label>
-    <input type="number" id="height">
+        <div class="field-row">
+            <div class="field">
+                <label for="height">Height</label>
+                <div class="input-wrap">
+                    <input type="number" id="height" inputmode="decimal" placeholder="170" min="1" step="any">
+                    <span class="unit">cm</span>
+                </div>
+            </div>
 
-    <label>Weight (kg)</label>
-    <input type="number" id="weight">
+            <div class="field">
+                <label for="weight">Weight</label>
+                <div class="input-wrap">
+                    <input type="number" id="weight" inputmode="decimal" placeholder="65" min="1" step="any">
+                    <span class="unit">kg</span>
+                </div>
+            </div>
+        </div>
 
-    <div class="form-group">
+        <div class="field">
+            <label for="ecmoMachine">ECMO Machine</label>
+            <select id="ecmoMachine">
+                <option value="">Select ECMO Machine</option>
+                <option value="Cardiohelp">Cardiohelp</option>
+                <option value="ECMOLIFE">ECMOLIFE</option>
+                <option value="Medtronic">Medtronic</option>
+            </select>
+        </div>
 
-    <label for="ecmoMachine">ECMO Machine</label>
+        <div class="error-msg" id="errorMsg" role="alert"></div>
 
-    <select id="ecmoMachine">
-        <option value="">Select ECMO Machine</option>
-        <option value="Cardiohelp">Cardiohelp</option>
-        <option value="ECMOLIFE">ECMOLIFE</option>
-        <option value="Medtronic">Medtronic</option>
-    </select>
-    </div>
+        <div class="actions">
+            <button id="btnCalculate">Calculate</button>
+            <button id="btnPrint">🖨️ Print</button>
+        </div>
 
-    <button id="btnCalculate">
-        Calculate
-    </button>
+        <div id="result" aria-live="polite"></div>
 
-    <div id="result"></div>
+        <p class="disclaimer">
+            ใช้เพื่อการศึกษาและสนับสนุนการตัดสินใจทางคลินิกเท่านั้น
+            ไม่ทดแทนวิจารณญาณของผู้เชี่ยวชาญหรือโปรโตคอลของหน่วยงาน
+            กรุณาตรวจสอบค่าที่คำนวณได้ก่อนนำไปใช้จริง
+        </p>
 
-    <button id="btnPrint">
-        Print
-    </button>
+    </main>
+
+    <footer class="footer">
+        © 2026 Perfusionist's SRH. All rights reserved.<br>
+        Goal ECMO Flow Calculator | Licensed under the MIT License
+    </footer>
 
 </div>
 
@@ -70,14 +96,9 @@ Licensed under the MIT License.
 
 <script>
     if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register("./service-worker.js");
-}
+        navigator.serviceWorker.register("./service-worker.js");
+    }
 </script>
-
-<footer class="footer">
-    © 2026 Perfusionist's SRH. All rights reserved.<br>
-    Goal ECMO Flow Calculator | Licensed under the MIT License
-</footer>
 
 </body>
 </html>

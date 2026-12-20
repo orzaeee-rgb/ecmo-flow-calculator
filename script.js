@@ -14,19 +14,42 @@ function calculateFlow(bsa, ci, percent) {
     return bsa * ci * (percent / 100);
 }
 
+function validateInputs(height, weight, ecmoMachine) {
+
+    const heightEl = document.getElementById("height");
+    const weightEl = document.getElementById("weight");
+    const machineEl = document.getElementById("ecmoMachine");
+    const errorEl = document.getElementById("errorMsg");
+
+    const badHeight = !(height > 0);
+    const badWeight = !(weight > 0);
+    const badMachine = ecmoMachine === "";
+
+    heightEl.classList.toggle("invalid", badHeight);
+    weightEl.classList.toggle("invalid", badWeight);
+    machineEl.classList.toggle("invalid", badMachine);
+
+    let message = "";
+
+    if (badHeight || badWeight) {
+        message = "กรุณากรอก Height และ Weight ให้ถูกต้อง";
+    } else if (badMachine) {
+        message = "กรุณาเลือกเครื่อง ECMO";
+    }
+
+    errorEl.textContent = message;
+    errorEl.classList.toggle("show", message !== "");
+
+    return message === "";
+}
+
 function calculateECMO() {
 
     const height = parseFloat(document.getElementById("height").value);
     const weight = parseFloat(document.getElementById("weight").value);
     const ecmoMachine = document.getElementById("ecmoMachine").value;
 
-    if (height <= 0 || weight <= 0) {
-        alert("กรุณากรอกข้อมูลให้ถูกต้อง");
-        return;
-    } 
-    
-    if (ecmoMachine === "") {
-        alert("กรุณาเลือกเครื่อง ECMO");
+    if (!validateInputs(height, weight, ecmoMachine)) {
         return;
     }
 
@@ -54,7 +77,7 @@ function calculateECMO() {
         <strong>${weight} kg</strong>
     </div>
 
-    <div class="info-card">
+    <div class="info-card highlight">
         <span>BSA</span>
         <strong>${bsa.toFixed(2)} m²</strong>
     </div>
@@ -68,6 +91,7 @@ function calculateECMO() {
 `;
 
 result += `
+<div class="table-scroll">
 <table class="result-table">
     <thead>
         <tr>
@@ -94,25 +118,23 @@ for (let percent = 10; percent <= 100; percent += 10) {
 result += `
     </tbody>
 </table>
+</div>
+<p class="result-note">Flow (L/min) = BSA × CI × Flow %</p>
 `;
 
-    document.getElementById("result").innerHTML = result;
+    const resultEl = document.getElementById("result");
+    resultEl.innerHTML = result;
+    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
 
 }
  
 function printResult() {
 
-    const height = document.getElementById("height").value;
-    const weight = document.getElementById("weight").value;
+    const height = parseFloat(document.getElementById("height").value);
+    const weight = parseFloat(document.getElementById("weight").value);
     const ecmoMachine = document.getElementById("ecmoMachine").value;
 
-    if (height === "" || weight === "") {
-        alert("กรุณากรอก Height และ Weight");
-        return;
-    }
-
-    if (ecmoMachine === "") {
-        alert("กรุณาเลือกเครื่อง ECMO");
+    if (!validateInputs(height, weight, ecmoMachine)) {
         return;
     }
 
